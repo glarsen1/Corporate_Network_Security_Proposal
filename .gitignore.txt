@@ -1,0 +1,29 @@
+# Python cache and temporary files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Log and debug files
+*.log
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Binary or encrypted data
+*.bin
+*.pem
+
+# Word and temporary Office files
+*.docx
+~$*
+
+# IDE settings (VS Code, PyCharm, etc.)
+.vscode/
+.idea/

@@ -1,0 +1,41 @@
+A implementação do algoritmo AES que apresento neste código baseia-se na documentação oficial da biblioteca PyCryptodome, que fornece exemplos de como encriptar e desencriptar dados com AES em diferentes modos. Optei pelo modo OCB, uma vez que combina encriptação e autenticação num único passo eficiente, o que significa que não é necessário aplicar uma função de HMAC ou outro mecanismo de autenticação em separado, o que evita potenciais erros de implementação e aumenta a segurança. A acrescentar, este modo oferece uma performance equivalente aos modos de encriptação sem autenticação, e garante que qualquer alteração nos dados ou no nonce é detetada, contribuindo para a confidencialidade, integridade e autenticidade. O link para a documentação e exemplos oficiais é:
+      https://pycryptodome.readthedocs.io/en/latest/src/examples.html#encrypt-data-with-aes
+      Contudo, foram feitas algumas adaptações em relação ao exemplo da documentação, para tornar o código mais seguro e funcional para a encriptação de ficheiros derivando a key a partir de password introduzida pelo utilizador, uma vez que no exemplo original, a chave AES é gerada aleatoriamente (get_random_bytes(16)). 
+      Para tal, usei PBKDF2 com SHA256 e um salt aleatório.
+      Esta adaptação permite que o utilizador possa memorizar a sua password não sendo necessário partilhar a chave binária diretamente.
+      O salt, esse sim, é gerado aleatoriamente e armazenado no início do ficheiro encriptado, assegurando que a mesma password gera diferentes chaves para encriptações distintas, aumentando a segurança contra ataques de dicionário ou rainbow tables.
+      No código final, o ficheiro encriptado contém a seguinte sequência: salt | tag | nonce | ciphertext, para permitir a transmissão do ficheiro por canais inseguros e ainda assim garantir a integridade e autenticidade dos dados.
+      O código final implementa funções específicas para encriptar e desencriptar ficheiros, tornando-o modular e reutilizável.
+      Por último, o código final verifica se o tag de autenticação corresponde, e em caso de falha imprime uma mensagem de erro e encerra a execução, isto para proteger contra ficheiros corrompidos ou passwords incorretas, algo que não estava detalhado na documentação. 
+
+- derive_key_from_password (password, salt):
+Usar PBKDF2 com SHA256 para derivar uma chave AES a partir da password e do salt. Retornar a chave
+
+- encrypt_file (password, nome_ficheiro_entrada,   nome_ficheiro_saida="encrypted.bin"):
+Ler o ficheiro para obter os dados originais (plaintext)
+Gerar salt aleatório
+Derivar a chave AES a partir da password e do salt
+Criar uma cifra AES no modo OCB
+Encriptar os dados e gerar tag de autenticação
+Guardar no ficheiro de saída a seguinte sequência: salt | tag | nonce | ciphertext
+Imprimir mensagem "Ficheiro encriptado guardado"
+
+- decrypt_file (password, nome_ficheiro_entrada, nome_ficheiro_saida="decrypted_file"):
+   Ler o ficheiro de entrada e extrair: salt, tag, nonce e ciphertext
+   Derivar a chave AES a partir da password e do salt
+   Criar uma cifra AES no modo OCB usando o nonce
+   Tentar desencriptar e verificar o tag:
+Se falhar, imprimir "Falha: password errada ou ficheiro corrompido" e sair
+   Escrever os dados desencriptados no ficheiro de saída
+   Imprimir mensagem "Ficheiro desencriptado guardado"
+ - main():
+   Verificar se os argumentos são válidos: ação e ficheiro
+Se inválidos, imprimir instruções de uso e sair
+   If (ação "encrypt"):
+Ler a password do utilizador e confirmação
+Se as passwords não coincidirem, imprimir erro e sair
+Chamar encrypt_file com a password e ficheiro de entrada
+   Else (ação "decrypt"):
+Ler a password do utilizador
+Chamar desencriptar_ficheiro com a password e ficheiro de entrada
+
