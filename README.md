@@ -1,4 +1,4 @@
-# CyberSecurity Encryption Project 🔐
+# CyberSecurity Encryption Project 
 
 ## Overview
 This project demonstrates the implementation of **AES (symmetric)** and **RSA (asymmetric)** encryption algorithms, focusing on **data confidentiality, integrity, and authenticity** in a simulated corporate network environment.  
@@ -6,7 +6,7 @@ It also includes a comprehensive analysis of network vulnerabilities and securit
 
 ---
 
-## 📁 Folder Structure
+## Folder Structure
 ```
 CyberSecurity-Encryption-Project/
 │
@@ -41,7 +41,7 @@ CyberSecurity-Encryption-Project/
 
 ---
 
-## ⚙️ Requirements
+## Requirements
 - Python 3.10 or higher  
 - [PyCryptodome](https://pycryptodome.readthedocs.io/en/latest/) library  
 
@@ -52,7 +52,7 @@ pip install -r requirements.txt
 
 ---
 
-## 🚀 Running the Project
+## Running the Project
 
 ### AES Encryption
 To run the AES implementation:
@@ -78,7 +78,7 @@ python rsa.py
 
 ---
 
-## 🧠 Conceptual Summary
+## Conceptual Summary
 
 ### AES (Advanced Encryption Standard)
 - Symmetric encryption using a single key for both encryption and decryption.
@@ -92,9 +92,9 @@ python rsa.py
 
 ---
 
-## 📘 Documentation
+## Documentation
 Full technical documentation and theoretical analysis are available in:
-👉 [`docs/Project_Explanation.md`](docs/Project_Explanation.md)
+[`docs/Project_Explanation.md`](docs/Project_Explanation.md)
 
 This includes:
 - Network architecture and vulnerability analysis  
@@ -104,7 +104,7 @@ This includes:
 
 ---
 
-## 🧾 References
+## References
 - Stallings, W., & Brown, L. (2024). *Computer Security: Principles and Practice* (5th Edition, Global Edition). Pearson.  
 - [NIST AES Standard (FIPS 197)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf)  
 - [RFC 8017 – PKCS #1: RSA Cryptography Standard](https://www.rfc-editor.org/rfc/pdfrfc/rfc8017.txt.pdf)  
@@ -113,14 +113,14 @@ This includes:
 
 ---
 
-## 🛡️ License
+## License
 This project is licensed under the **MIT License** – you are free to use, modify, and distribute it with attribution.
 
 ---
 
-## ✨ Author
+## Author
 **Gonçalo Larsen**  
 Computer Engineer  
-GitHub: [https://github.com/yourusername](https://github.com/yourusername)
+GitHub: [https://github.com/glarsen1]
 
 ---
